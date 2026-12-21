@@ -1,1 +1,21 @@
 .github/workflows/android.yml
+name: Gerar APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buildozer
+        uses: ArtemSBulgakov/buildozer-action@v1
+        id: buildozer
+        with:
+          command: buildozer android debug
+          buildozer_version: stable
+      - name: Enviar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecos-do-subterraneo-apk
+          path: ${{ steps.buildozer.outputs.filename }}
